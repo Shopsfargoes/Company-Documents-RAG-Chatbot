@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search documents - Company Docs Assistant</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <p id="loading" class="muted">Loading&hellip;</p>
+
+  <main class="card wide" id="panel" hidden>
+    <h1>Search documents</h1>
+    <p><a href="/">&larr; Back to the assistant</a></p>
+    <p class="muted">
+      Finds the passages most relevant to your question among the documents you
+      are allowed to read. AI-written answers come in the next milestone.
+    </p>
+
+    <form id="search-form">
+      <label>Your question
+        <input type="text" id="query" maxlength="500" autocomplete="off" required>
+      </label>
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="search-notice" class="notice" role="status" hidden></div>
+    <div id="results"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
+  <script type="module" src="/js/search.js"></script>
+</body>
+</html>
