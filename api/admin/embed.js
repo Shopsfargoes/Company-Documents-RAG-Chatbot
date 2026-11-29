@@ -24,7 +24,8 @@ export default route({
     } catch (err) {
       if (err instanceof EmbeddingError) throw new HttpError(err.status, err.message);
       if (err instanceof StoreError) throw new HttpError(500, err.message);
-      throw err;
+      console.error('Unexpected embedding error:', err?.message ?? err);
+      throw new HttpError(500, `Unexpected error: ${String(err?.message ?? err).slice(0, 200)}`);
     }
   },
 });
