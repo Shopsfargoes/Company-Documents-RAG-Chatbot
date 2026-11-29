@@ -50,6 +50,18 @@
       </table>
     </div>
 
+    <h2>Search index (embeddings)</h2>
+    <p class="muted">
+      Creating embeddings sends the text of your chunks to Google&rsquo;s Gemini API so
+      documents can be searched by meaning. A document becomes searchable when all of
+      its chunks are done. With a free Gemini key, Google may use this text to improve
+      its products, so use non-confidential documents only.
+    </p>
+    <div class="row">
+      <button type="button" id="embed">Create embeddings</button>
+    </div>
+    <div id="embed-notice" class="notice" role="status" hidden></div>
+
     <h2>Google Drive connection</h2>
     <p class="muted">
       Lists the files in the configured Drive folder. &ldquo;Preview&rdquo; reads one file
@@ -80,5 +92,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
   <script type="module" src="/js/admin.js"></script>
+  <script type="module" src="/js/admin-embed.js"></script>
 </body>
 </html>

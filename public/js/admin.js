@@ -325,6 +325,7 @@ async function main() {
   await Promise.all([loadSettings(), loadDocuments()]);
 }
 
+window.addEventListener('documents-changed', () => loadDocuments().catch(() => {}));
 $('save-settings').addEventListener('click', saveSettings);
 $('sync').addEventListener('click', () => runSync());
 $('retry-failed').addEventListener('click', () => runSync({ retryFailed: true }));
