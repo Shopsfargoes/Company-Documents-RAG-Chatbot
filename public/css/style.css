@@ -158,3 +158,9 @@ button.small { padding: 0.3rem 0.65rem; font-size: 0.85rem; }
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+code { font-size: 0.85em; padding: 0.1rem 0.3rem; border: 1px solid var(--border); border-radius: 4px; }
+.answer { white-space: pre-wrap; line-height: 1.5; padding: 0.9rem 1rem; border: 1px solid var(--border); border-radius: 8px; }
+.sources { padding-left: 1.2rem; margin: 0.5rem 0 0; }
+.sources li { margin: 0.3rem 0; color: var(--muted); }
+.sources li.cited { color: var(--fg); font-weight: 600; }

@@ -3,28 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Search documents - Company Docs Assistant</title>
+  <title>Ask the documents - Company Docs Assistant</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <p id="loading" class="muted">Loading&hellip;</p>
 
   <main class="card wide" id="panel" hidden>
-    <h1>Search documents</h1>
+    <h1>Ask the documents</h1>
     <p><a href="/">&larr; Back to the assistant</a></p>
     <p class="muted">
-      Finds the passages most relevant to your question among the documents you
-      are allowed to read. AI-written answers come in the next milestone.
+      <strong>Ask</strong> writes an answer from the documents you are allowed to read, with
+      sources. <strong>Find passages</strong> only shows the matching passages and their scores.
+      The full chat with history comes in the next milestone.
     </p>
 
     <form id="search-form">
       <label>Your question
         <input type="text" id="query" maxlength="500" autocomplete="off" required>
       </label>
-      <button type="submit">Search</button>
+      <div class="row">
+        <button type="submit" id="ask">Ask</button>
+        <button type="button" id="find" class="secondary">Find passages</button>
+      </div>
     </form>
 
     <div id="search-notice" class="notice" role="status" hidden></div>
+    <section id="answer-box" hidden>
+      <h2>Answer</h2>
+      <div id="answer" class="answer"></div>
+      <p id="answer-meta" class="muted small-text"></p>
+      <h2>Sources</h2>
+      <ul id="sources" class="sources"></ul>
+    </section>
     <div id="results"></div>
   </main>
 

@@ -33,7 +33,7 @@
     <p class="muted">
       Import reads every supported file in the Drive folder, splits it into
       chunks and saves them. Unchanged files are skipped, so it is safe to run
-      as often as you like. Documents become searchable in the next milestone.
+      as often as you like. Documents become searchable after you create embeddings (below).
     </p>
     <div class="row">
       <button type="button" id="sync">Import / sync from Drive</button>
@@ -61,6 +61,19 @@
       <button type="button" id="embed">Create embeddings</button>
     </div>
     <div id="embed-notice" class="notice" role="status" hidden></div>
+
+    <h2>Answer provider (chat)</h2>
+    <p class="muted">
+      The provider that writes chat answers is set with the <code>AI_PROVIDER</code>
+      environment variable in Vercel (gemini, openai, anthropic or openrouter). Use this
+      to check that a provider&rsquo;s key and model work. The test sends a tiny prompt and
+      no company data.
+    </p>
+    <div class="row">
+      <select id="ai-provider" aria-label="Answer provider to test"></select>
+      <button type="button" id="ai-test" class="secondary">Test provider</button>
+    </div>
+    <div id="ai-notice" class="notice" role="status" hidden></div>
 
     <h2>Google Drive connection</h2>
     <p class="muted">
@@ -93,5 +106,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0"></script>
   <script type="module" src="/js/admin.js"></script>
   <script type="module" src="/js/admin-embed.js"></script>
+  <script type="module" src="/js/admin-ai.js"></script>
 </body>
 </html>
