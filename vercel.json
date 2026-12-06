@@ -1,5 +1,8 @@
 {
   "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/admin/:action", "destination": "/api/admin?action=:action" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
